@@ -1,0 +1,3007 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>NEXORA FOOD – THE FUTURE OF DINING | نيكسورا فود</title>
+  <meta name="description" content="NEXORA FOOD – تجربة طعام مستقبلية تجمع بين النكهات الفاخرة، التصميم ثلاثي الأبعاد، والطلب الذكي عبر واتساب مع مساعد الذكاء الاصطناعي." />
+  <meta name="keywords" content="NEXORA FOOD, مطعم مستقبلي, منيو إلكتروني, طلب طعام واتساب, AI Restaurant Menu" />
+  <meta name="theme-color" content="#04050a" />
+
+  <!-- Modern Typography: Cairo (Arabic) + Orbitron & Space Grotesk (Futuristic Latin) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #04050a;
+      --bg-elevated: #0a0e1a;
+      --bg-glass: rgba(12, 16, 30, 0.72);
+      --bg-glass-strong: rgba(8, 11, 22, 0.9);
+      --neon-blue: #00f0ff;
+      --electric-purple: #9d4edd;
+      --gold-accent: #f5c542;
+      --silver: #cbd5e1;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-glass: rgba(255, 255, 255, 0.1);
+      --border-neon: rgba(0, 240, 255, 0.35);
+      --danger: #ff4d6d;
+      --success: #00e676;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+      --font-display: 'Orbitron', 'Cairo', sans-serif;
+      --font-en: 'Space Grotesk', 'Cairo', sans-serif;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+    }
+
+    html[dir="ltr"] {
+      font-family: var(--font-en);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(0, 240, 255, 0.12), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(245, 197, 66, 0.06), transparent 45%),
+        var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--neon-blue), var(--electric-purple));
+      border-radius: 99px;
+    }
+
+    /* Interactive 3D Nebula Background Canvas */
+    #nebula-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Ambient Cyber Grid Overlay */
+    .cyber-grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.65) 0%, transparent 80%);
+    }
+
+    /* Cursor Spotlight */
+    .cursor-glow {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.09) 0%, rgba(157, 78, 221, 0.04) 40%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.3s ease;
+      display: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .cursor-glow { display: block; }
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Glassmorphism Utility */
+    .glass {
+      background: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.25s var(--transition-smooth), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-blue), var(--electric-purple));
+      color: #03050a;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(0, 240, 255, 0.55), 0 0 20px rgba(157, 78, 221, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-neon);
+      color: var(--neon-blue);
+    }
+    .btn-outline:hover {
+      background: rgba(0, 240, 255, 0.12);
+      box-shadow: 0 0 22px rgba(0, 240, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-accent), #e09f1f);
+      color: #05060a;
+      box-shadow: 0 0 20px rgba(245, 197, 66, 0.28);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(245, 197, 66, 0.5);
+    }
+
+    .btn-danger {
+      background: rgba(255, 77, 109, 0.15);
+      border-color: rgba(255, 77, 109, 0.45);
+      color: #ff8fa3;
+    }
+    .btn-danger:hover {
+      background: rgba(255, 77, 109, 0.28);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      border-radius: 9px;
+    }
+
+    /* Header / Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(4, 5, 10, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.15);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 74px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(157, 78, 221, 0.25));
+      border: 1px solid var(--border-neon);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #fff, var(--neon-blue), var(--electric-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 2px;
+      color: var(--gold-accent);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      color: var(--silver);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--neon-blue);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      position: relative;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.25s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      inset-inline-end: -6px;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, var(--neon-blue), var(--electric-purple));
+      color: #03050a;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+    }
+
+    .mobile-menu-toggle {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        padding: 16px 20px;
+        background: rgba(6, 8, 16, 0.96);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border-neon);
+      }
+      .nav-links.open { display: flex; }
+      .nav-link { width: 100%; text-align: center; padding: 12px; }
+      .mobile-menu-toggle { display: inline-flex; }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 72px 0 56px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero { padding: 48px 0 36px; }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 99px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--neon-blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      animation: fadeSlideUp 0.7s var(--transition-smooth) both;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--neon-blue);
+      box-shadow: 0 0 10px var(--neon-blue);
+      animation: pulseGlow 1.8s infinite;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4.8vw, 3.9rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #ffffff 20%, var(--neon-blue) 60%, var(--electric-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 40px rgba(0, 240, 255, 0.15);
+      animation: fadeSlideUp 0.85s var(--transition-smooth) 0.1s both;
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
+      color: var(--silver);
+      max-width: 600px;
+      margin-bottom: 28px;
+      animation: fadeSlideUp 0.85s var(--transition-smooth) 0.2s both;
+    }
+    @media (max-width: 960px) {
+      .hero-desc { margin-inline: auto; }
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+      animation: fadeSlideUp 0.85s var(--transition-smooth) 0.3s both;
+    }
+    @media (max-width: 960px) {
+      .hero-cta { justify-content: center; }
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 520px;
+      animation: fadeSlideUp 0.85s var(--transition-smooth) 0.4s both;
+    }
+    @media (max-width: 960px) {
+      .hero-stats { margin-inline: auto; }
+    }
+
+    .stat-card {
+      padding: 14px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      text-align: center;
+    }
+    .stat-val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+    }
+    .stat-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* 3D Holographic Core Visual in Hero */
+    .hero-visual {
+      position: relative;
+      height: 380px;
+      display: grid;
+      place-items: center;
+      perspective: 1100px;
+      animation: fadeSlideUp 1s var(--transition-smooth) 0.2s both;
+    }
+    @media (max-width: 600px) {
+      .hero-visual { height: 290px; }
+    }
+
+    .holo-stage {
+      position: relative;
+      width: 290px;
+      height: 290px;
+      transform-style: preserve-3d;
+      animation: float3D 6s ease-in-out infinite;
+    }
+    @media (max-width: 600px) {
+      .holo-stage { width: 220px; height: 220px; }
+    }
+
+    .holo-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.25), inset 0 0 24px rgba(157, 78, 221, 0.2);
+    }
+    .holo-ring.r1 {
+      transform: rotateX(68deg) rotateY(15deg);
+      animation: spinOrbit 12s linear infinite;
+    }
+    .holo-ring.r2 {
+      inset: 18px;
+      border-color: rgba(157, 78, 221, 0.6);
+      transform: rotateX(-60deg) rotateY(35deg);
+      animation: spinOrbitReverse 10s linear infinite;
+    }
+    .holo-ring.r3 {
+      inset: 38px;
+      border: 1px dashed rgba(245, 197, 66, 0.65);
+      transform: rotateY(70deg);
+      animation: spinOrbit 15s linear infinite;
+    }
+
+    .holo-core {
+      position: absolute;
+      inset: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(0, 240, 255, 0.35), rgba(157, 78, 221, 0.28) 55%, rgba(4, 5, 10, 0.95));
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 60px rgba(0, 240, 255, 0.3), inset 0 0 30px rgba(157, 78, 221, 0.4);
+      text-align: center;
+      padding: 12px;
+    }
+    .holo-core-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+    .holo-core-sub {
+      font-size: 0.7rem;
+      color: var(--gold-accent);
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--neon-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Sticky Controls & Category Filter Bar */
+    .menu-controls {
+      position: sticky;
+      top: 74px;
+      z-index: 80;
+      padding: 14px 0;
+      background: rgba(4, 5, 10, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 28px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      height: 46px;
+      padding: 0 44px 0 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+    html[dir="ltr"] .search-box input {
+      padding: 0 16px 0 44px;
+    }
+    .search-box input:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.2);
+    }
+    .search-icon {
+      position: absolute;
+      top: 50%;
+      inset-inline-start: 14px;
+      transform: translateY(-50%);
+      color: var(--neon-blue);
+      pointer-events: none;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .category-pills::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      flex: 0 0 auto;
+      min-height: 38px;
+      padding: 6px 16px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: var(--silver);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+    .cat-pill:hover {
+      border-color: var(--neon-blue);
+      color: #fff;
+    }
+    .cat-pill.active {
+      background: linear-gradient(135deg, var(--neon-blue), var(--electric-purple));
+      color: #04050a;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+    }
+
+    /* Category Section */
+    .category-block {
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--transition-smooth), transform 0.65s var(--transition-smooth);
+    }
+    .category-block.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .category-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+    }
+
+    .category-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .category-index {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--neon-blue);
+    }
+    .category-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .category-count {
+      font-size: 0.82rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 1200px) {
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    /* 3D Futuristic Product Card */
+    .product-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glass);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--transition-smooth), box-shadow 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+    }
+
+    /* Animated Neon Border & Light Sweep */
+    .product-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(135deg, transparent 25%, var(--neon-blue), var(--electric-purple), var(--gold-accent), transparent 75%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .product-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+    .product-card:hover::after {
+      left: 150%;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), 0 0 28px rgba(0, 240, 255, 0.18);
+    }
+
+    .product-card.unavailable {
+      opacity: 0.62;
+    }
+
+    /* 60 Empty Image Slots */
+    .image-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(10, 14, 26, 0.95), rgba(20, 14, 38, 0.85));
+      border: 1.5px dashed rgba(0, 240, 255, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .image-slot.has-image {
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .image-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--transition-smooth);
+    }
+    .product-card:hover .image-slot img {
+      transform: scale(1.08);
+    }
+
+    .slot-empty-ui {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+      color: var(--silver);
+    }
+    .slot-empty-ui:hover {
+      background: rgba(0, 240, 255, 0.05);
+    }
+    .slot-empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      display: grid;
+      place-items: center;
+      color: var(--neon-blue);
+    }
+    .slot-empty-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .slot-empty-hint {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .slot-badge {
+      position: absolute;
+      top: 8px;
+      inset-inline-start: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(4, 5, 10, 0.8);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--neon-blue);
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .slot-actions-overlay {
+      position: absolute;
+      top: 8px;
+      inset-inline-end: 8px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+    .slot-mini-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(4, 5, 10, 0.82);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .slot-mini-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+    }
+    .slot-mini-btn.del:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .sold-out-tag {
+      position: absolute;
+      bottom: 8px;
+      inset-inline-start: 8px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(255, 77, 109, 0.9);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .product-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-accent);
+    }
+    .product-price span {
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: var(--silver);
+      font-weight: 600;
+    }
+
+    /* Drawers & Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 3, 8, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      width: min(440px, 100vw);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(24px);
+      border-inline-start: 1px solid var(--border-neon);
+      z-index: 210;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.35s var(--transition-smooth);
+    }
+    html[dir="ltr"] .drawer {
+      transform: translateX(100%);
+    }
+    .drawer.active {
+      transform: translateX(0) !important;
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--neon-blue);
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-glass);
+      background: rgba(4, 5, 10, 0.7);
+    }
+
+    /* Cart Item */
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      align-items: center;
+    }
+    .cart-item-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      color: var(--neon-blue);
+    }
+    .cart-item-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cart-item-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-item-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cart-item-price {
+      font-size: 0.82rem;
+      color: var(--gold-accent);
+      font-weight: 700;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qty-btn:hover {
+      border-color: var(--neon-blue);
+      color: var(--neon-blue);
+    }
+
+    /* Form Controls */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--silver);
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--neon-blue);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+    }
+    .form-select option {
+      background: #0a0e1a;
+      color: #fff;
+    }
+
+    /* Modal (Admin Dashboard) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.active { display: flex; }
+
+    .modal-card {
+      width: min(1040px, 100%);
+      max-height: 92vh;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(26px);
+      border: 1px solid var(--border-neon);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 240, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-glass);
+    }
+    .admin-tab {
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: var(--silver);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .admin-tab.active {
+      background: linear-gradient(135deg, var(--neon-blue), var(--electric-purple));
+      color: #04050a;
+      border-color: transparent;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .admin-item-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .security-note {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      color: #fde68a;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+    }
+
+    /* FOOD AI ASSISTANT Floating Widget */
+    .ai-fab {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-start: 22px;
+      z-index: 180;
+      height: 56px;
+      padding: 0 20px;
+      border-radius: 99px;
+      background: linear-gradient(135deg, var(--electric-purple), var(--neon-blue));
+      color: #04050a;
+      border: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0, 240, 255, 0.4), 0 0 24px rgba(157, 78, 221, 0.45);
+      transition: transform 0.25s ease;
+    }
+    .ai-fab:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .ai-panel {
+      position: fixed;
+      bottom: 90px;
+      inset-inline-start: 22px;
+      width: min(400px, calc(100vw - 32px));
+      height: min(560px, 75vh);
+      z-index: 190;
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border-neon);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(157, 78, 221, 0.25);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .ai-panel.active { display: flex; }
+
+    .ai-header {
+      padding: 14px 16px;
+      background: linear-gradient(90deg, rgba(157, 78, 221, 0.25), rgba(0, 240, 255, 0.18));
+      border-bottom: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ai-disclaimer {
+      padding: 8px 12px;
+      background: rgba(245, 197, 66, 0.1);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.25);
+      color: #fde68a;
+      font-size: 0.74rem;
+      line-height: 1.4;
+    }
+
+    .ai-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-msg {
+      max-width: 88%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glass);
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(157, 78, 221, 0.25));
+      border: 1px solid rgba(0, 240, 255, 0.35);
+    }
+
+    .ai-chips {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      overflow-x: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      scrollbar-width: none;
+    }
+    .ai-chip {
+      flex: 0 0 auto;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      color: var(--neon-blue);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border-glass);
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      top: 86px;
+      inset-inline-end: 20px;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: rgba(8, 12, 24, 0.94);
+      border: 1px solid var(--neon-blue);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      animation: fadeSlideUp 0.3s ease both;
+      pointer-events: auto;
+    }
+    .toast.error { border-color: var(--danger); color: #ffb3c1; }
+    .toast.success { border-color: var(--success); color: #b9fbc0; }
+
+    /* Footer */
+    .footer {
+      margin-top: 60px;
+      padding: 36px 0 90px;
+      border-top: 1px solid rgba(0, 240, 255, 0.14);
+      background: rgba(4, 5, 10, 0.85);
+      text-align: center;
+    }
+
+    /* Keyframes */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    @keyframes float3D {
+      0%, 100% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-14px) rotateY(8deg); }
+    }
+    @keyframes spinOrbit {
+      from { transform: rotateX(68deg) rotateZ(0deg); }
+      to { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+    @keyframes spinOrbitReverse {
+      from { transform: rotateX(-60deg) rotateZ(360deg); }
+      to { transform: rotateX(-60deg) rotateZ(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="nebula-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-grid-bg" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Hidden shared file input for quick image upload -->
+  <input type="file" id="shared-image-input" accept="image/jpeg,image/png,image/webp" hidden />
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <div class="brand-logo-box" id="nav-logo-box">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--neon-blue)">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="nav-brand-name">NEXORA FOOD</span>
+          <span class="brand-sub" id="nav-brand-sub">THE FUTURE OF DINING</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-link" data-i18n="navHome">الرئيسية</a>
+        <a href="#menu-section" class="nav-link" data-i18n="navMenu">المنيو (60)</a>
+        <a href="#contact-footer" class="nav-link" data-i18n="navContact">تواصل معنا</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="lang-toggle" type="button" title="Switch Language">EN</button>
+        <button class="icon-btn" id="open-admin-btn" type="button" title="Admin Dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+          </svg>
+          <span data-i18n="adminBtn">الإدارة</span>
+        </button>
+        <button class="icon-btn" id="open-cart-btn" type="button" aria-label="Shopping Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-badge" id="cart-count-badge">0</span>
+        </button>
+        <button class="icon-btn mobile-menu-toggle" id="mobile-menu-btn" type="button" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span id="hero-badge-text">NEXORA FOOD • THE FUTURE OF DINING</span>
+        </div>
+        <h1 class="hero-title" id="hero-title-text" data-i18n="heroTitle">طعم خارج حدود الخيال</h1>
+        <p class="hero-desc" id="hero-desc-text" data-i18n="heroDesc">
+          اكتشف تجربة طعام مختلفة، حيث تلتقي النكهات بالفخامة والتكنولوجيا.
+        </p>
+        <div class="hero-cta">
+          <a href="#menu-section" class="btn btn-primary" data-i18n="exploreMenu">Explore Menu • استكشف المنيو</a>
+          <button type="button" class="btn btn-outline" id="hero-order-now" data-i18n="orderNow">Order Now • اطلب الآن</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-val" id="stat-cats">15</div>
+            <div class="stat-lbl" data-i18n="statCats">قسم متنوع</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="stat-items">60</div>
+            <div class="stat-lbl" data-i18n="statItems">خانة صور مخصصة</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">AI</div>
+            <div class="stat-lbl" data-i18n="statAi">مساعد ذكي</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="holo-stage" id="holo-stage">
+          <div class="holo-ring r1"></div>
+          <div class="holo-ring r2"></div>
+          <div class="holo-ring r3"></div>
+          <div class="holo-core">
+            <div class="holo-core-title" id="holo-brand-title">NEXORA</div>
+            <div class="holo-core-sub">AI DINING CORE</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <main id="menu-section">
+    <div class="menu-controls">
+      <div class="container">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <input type="search" id="menu-search-input" placeholder="ابحث عن بيتزا، برجر، مشويات، أو اكتب ميزانيتك..." />
+          </div>
+          <div class="btn btn-outline btn-sm" id="slots-counter-pill" style="cursor:default;">
+            <span data-i18n="uploadedSlotsLabel">الصور المرفوعة:</span>
+            <strong id="uploaded-count-text">0 / 60</strong>
+          </div>
+        </div>
+        <div class="category-pills" id="category-pills"></div>
+      </div>
+    </div>
+
+    <div class="container" id="menu-container"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact-footer">
+    <div class="container">
+      <h2 class="brand-title" style="font-size:1.5rem; margin-bottom:8px;" id="footer-brand-name">NEXORA FOOD</h2>
+      <p style="color:var(--silver); margin-bottom:16px;" data-i18n="footerTag">The Future of Dining • الطلب المباشر عبر واتساب</p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <a id="footer-wa-link" href="https://wa.me/201200838295" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          <span data-i18n="waDirect">واتساب المطعم:</span> <span id="footer-wa-num">01200838295</span>
+        </a>
+      </div>
+      <p style="margin-top:20px; font-size:0.78rem; color:var(--text-muted);" data-i18n="footerCopy">
+        © 2026 NEXORA FOOD. Built with Futuristic UI • Ready for Backend & Database Integration.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Cart Backdrop & Drawer -->
+  <div class="backdrop" id="cart-backdrop"></div>
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping Cart">
+    <div class="drawer-header">
+      <h2 class="drawer-title" data-i18n="cartTitle">سلة الطلبات</h2>
+      <button class="icon-btn" id="close-cart-btn" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cart-items-list"></div>
+
+      <div id="checkout-form-wrap" style="border-top:1px solid var(--border-glass); padding-top:14px;">
+        <h3 style="font-size:0.95rem; margin-bottom:10px; color:var(--gold-accent);" data-i18n="customerDetails">بيانات العميل والتوصيل</h3>
+        <div class="form-group">
+          <label class="form-label" for="cust-name" data-i18n="custNameLabel">الاسم الكامل *</label>
+          <input type="text" id="cust-name" class="form-input" placeholder="مثال: أحمد محمد" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cust-phone" data-i18n="custPhoneLabel">رقم الهاتف *</label>
+          <input type="tel" id="cust-phone" class="form-input" placeholder="01xxxxxxxxx" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cust-notes" data-i18n="custNotesLabel">ملاحظات الطلب (العنوان / إضافات)</label>
+          <textarea id="cust-notes" class="form-textarea" rows="2" placeholder="بدون بصل، العنوان بالتفصيل..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="color:var(--silver); font-weight:700;" data-i18n="totalLabel">الإجمالي:</span>
+        <strong style="font-family:var(--font-display); font-size:1.25rem; color:var(--gold-accent);">
+          <span id="cart-total-val">0</span> <span data-i18n="egp">ج.م</span>
+        </strong>
+      </div>
+      <button type="button" class="btn btn-primary" id="send-whatsapp-btn" style="width:100%;">
+        <span data-i18n="sendWaBtn">إرسال الطلب عبر WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="drawer-title" id="admin-modal-title" data-i18n="adminTitle">لوحة تحكم الإدارة • NEXORA ADMIN</h2>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-outline btn-sm" id="admin-logout-btn" style="display:none;" data-i18n="logout">تسجيل خروج</button>
+          <button type="button" class="icon-btn" id="close-admin-btn">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="admin-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- FOOD AI ASSISTANT Widget -->
+  <button type="button" class="ai-fab" id="ai-fab">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-3l-3 3-3-3H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4Z"/>
+      <circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/>
+    </svg>
+    <span>FOOD AI ASSISTANT</span>
+  </button>
+
+  <section class="ai-panel" id="ai-panel" aria-label="Food AI Assistant">
+    <div class="ai-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="pulse-dot"></span>
+        <strong style="font-family:var(--font-display); font-size:0.88rem;">FOOD AI ASSISTANT</strong>
+      </div>
+      <button type="button" class="icon-btn" id="close-ai-btn" style="width:32px; height:32px; min-width:32px;">✕</button>
+    </div>
+    <div class="ai-disclaimer" id="ai-disclaimer-text">
+      ⚠️ تنبيه: المساعد يعمل حاليًا بمحرك بحث واقتراح محلي ذكي على بيانات المنيو، ولا يعمل بالذكاء الاصطناعي الحقيقي قبل ربط خدمة AI API خارجية من الإعدادات.
+    </div>
+    <div class="ai-messages" id="ai-messages"></div>
+    <div class="ai-chips" id="ai-chips">
+      <button type="button" class="ai-chip" data-query="اقترح لي وجبة مميزة">اقترح وجبة</button>
+      <button type="button" class="ai-chip" data-query="ميزانية 200 جنيه">ميزانية 200 ج.م</button>
+      <button type="button" class="ai-chip" data-query="قارن بين البرجر والبيتزا">قارن وجبتين</button>
+      <button type="button" class="ai-chip" data-query="أرخص وجبة في المنيو">الأرخص</button>
+    </div>
+    <form class="ai-input-row" id="ai-form">
+      <input type="text" id="ai-input" class="form-input" placeholder="اسأل عن وجبة أو اكتب ميزانيتك..." autocomplete="off" />
+      <button type="submit" class="btn btn-primary btn-sm" data-i18n="send">إرسال</button>
+    </form>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. INITIAL DATA: 15 CATEGORIES x 4 PRODUCTS = 60 EMPTY SLOTS
+         ========================================================= */
+      const DEFAULT_CATEGORIES = [
+        { id: 'pizza', nameAr: 'بيتزا', nameEn: 'Pizza' },
+        { id: 'burgers', nameAr: 'برجر', nameEn: 'Burgers' },
+        { id: 'crepes', nameAr: 'كريب', nameEn: 'Crepes' },
+        { id: 'pasta', nameAr: 'باستا', nameEn: 'Pasta' },
+        { id: 'sandwiches', nameAr: 'ساندوتشات', nameEn: 'Sandwiches' },
+        { id: 'fried-chicken', nameAr: 'فرايد تشيكن', nameEn: 'Fried Chicken' },
+        { id: 'main-meals', nameAr: 'وجبات رئيسية', nameEn: 'Main Meals' },
+        { id: 'grills', nameAr: 'مشويات', nameEn: 'Grills' },
+        { id: 'appetizers', nameAr: 'مقبلات', nameEn: 'Appetizers' },
+        { id: 'fries', nameAr: 'بطاطس', nameEn: 'Fries' },
+        { id: 'salads', nameAr: 'سلطات', nameEn: 'Salads' },
+        { id: 'desserts', nameAr: 'حلويات', nameEn: 'Desserts' },
+        { id: 'ice-cream', nameAr: 'آيس كريم', nameEn: 'Ice Cream' },
+        { id: 'hot-drinks', nameAr: 'مشروبات ساخنة', nameEn: 'Hot Drinks' },
+        { id: 'cold-drinks', nameAr: 'مشروبات باردة', nameEn: 'Cold Drinks' }
+      ];
+
+      function buildInitialProducts() {
+        const specs = {
+          'pizza': [
+            ['بيتزا نيكسورا سوبريم', 'Nexora Supreme Pizza', 'صلصة طماطم إيطالية، موزاريلا فاخرة، بيبروني، وفلفل مشوي', 'Italian tomato sauce, premium mozzarella, pepperoni & roasted peppers', 240],
+            ['بيتزا ترافل وفطر', 'Truffle Mushroom Pizza', 'كريمة الكمأة السوداء مع مشروم طازج وجبن بارميزان', 'Black truffle cream, fresh wild mushrooms & parmesan cheese', 275],
+            ['بيتزا تشيكن رانش نيون', 'Neon Chicken Ranch Pizza', 'دجاج مشوي متبل، صوص رانش مدخن، وموزاريلا', 'Grilled seasoned chicken, smoky ranch sauce & mozzarella', 230],
+            ['بيتزا فور تشيز كوانتوم', 'Quantum Four Cheese Pizza', 'مزيج موزاريلا، شيدر معتق، ريكفورد، وجبن بارميزان', 'Blend of mozzarella, aged cheddar, blue cheese & parmesan', 220]
+          ],
+          'burgers': [
+            ['سماش برجر نيكسورا', 'Nexora Smash Burger', 'قطعتا لحم أنجوس مشوي، شيدر ذائب، وصوص نيكسورا السري', 'Double Angus beef smash patties, melted cheddar & signature sauce', 210],
+            ['ترافل واغيو برجر', 'Truffle Wagyu Burger', 'لحم فاخر، بصل مكرمل، ومايونيز الكمأة في خبز بريوش', 'Premium beef, caramelized onions & truffle mayo on brioche', 260],
+            ['كريسبي تشيكن برجر', 'Crispy Chicken Burger', 'صدور دجاج مقرمشة، كول سلو طازج، وصوص حار حلو', 'Crispy chicken breast, fresh coleslaw & sweet chili glaze', 185],
+            ['تكساس سموكي برجر', 'Texas Smoky Burger', 'لحم مشوي، حلقات بصل مقرمشة، وصوص باربيكيو مدخن', 'Grilled beef, crispy onion rings & smoky BBQ sauce', 225]
+          ],
+          'crepes': [
+            ['كريب سوبر كرانشي', 'Super Crunchy Crepe', 'دجاج مقرمش، جبن شيدر، هالبينو، وصوص شيدر', 'Crispy chicken strips, cheddar sauce, jalapeños & mozzarella', 155],
+            ['كريب فاهيتا دجاج', 'Chicken Fajita Crepe', 'شرائح دجاج متبلة مع فلفل ألوان وبصل مشوي', 'Spiced chicken strips with bell peppers & grilled onions', 150],
+            ['كريب برجر دابل', 'Double Burger Crepe', 'برجر مشوي مقطع، بطاطس، وميكس جبن غني', 'Grilled burger, fries & rich melted cheese blend', 165],
+            ['كريب نوتيلا وفراولة', 'Nutella Strawberry Crepe', 'شوكولاتة بندق غنية مع شرائح فراولة طازجة', 'Rich hazelnut chocolate spread with fresh strawberries', 130]
+          ],
+          'pasta': [
+            ['باستا ألفريدو دجاج', 'Chicken Alfredo Pasta', 'فيتوتشيني بصوص الكريمة البيضاء، دجاج مشوي، وبارميزان', 'Fettuccine in rich white cream sauce with grilled chicken', 195],
+            ['بيني أرابياتا حارة', 'Spicy Penne Arrabbiata', 'صوص طماطم متبل بالثوم والفلفل الحار وزيت الزيتون', 'Spicy garlic tomato sauce with fresh basil & olive oil', 155],
+            ['ماك آند تشيز بالكمأة', 'Truffle Mac & Cheese', 'مكرونة بصوص الأجبان الأربعة ولمسة زيت الكمأة', 'Creamy four-cheese macaroni infused with truffle oil', 210],
+            ['باستا جمبري نيكسورا', 'Nexora Shrimp Pasta', 'جمبري مشوي، صوص بينك كريمي، وأعشاب إيطالية', 'Grilled shrimp in creamy pink herb sauce', 265]
+          ],
+          'sandwiches': [
+            ['فيلي ستيك ساندوتش', 'Philly Steak Sandwich', 'شرائح لحم ريب آي مشوية مع بصل مكرمل وجبن ذائب', 'Grilled ribeye slices with caramelized onions & melted cheese', 205],
+            ['تشيبوتلي تشيكن كلوب', 'Chipotle Chicken Club', 'توست محمص، دجاج مشوي، تركي مدخن، وصوص تشيبوتلي', 'Toasted club with grilled chicken, smoked turkey & chipotle', 175],
+            ['شاورما سوري سبيشال', 'Special Syrian Shawarma', 'شاورما متبلة على الفحم مع ثومية ومخلل في خبز صاج', 'Charcoal-spiced shawarma with garlic dip & pickles', 135],
+            ['زنجر سبايسي رول', 'Spicy Zinger Roll', 'تورتيلا محمصة مع زنجر حار وخس وصوص شيدر', 'Toasted tortilla wrap with spicy zinger, lettuce & cheddar', 145]
+          ],
+          'fried-chicken': [
+            ['بوكس كوانتوم 4 قطع', 'Quantum 4-Piece Box', '4 قطع دجاج مقرمش بالتتبيلة السرية مع بطاطس وكول سلو', '4 crispy chicken pieces, fries, coleslaw & bun', 245],
+            ['ستربس سبيس 6 قطع', 'Space Strips 6 Pcs', '6 أصابع دجاج مقرمشة مع 2 صوص من اختيارك', '6 golden chicken tenders served with 2 signature dips', 190],
+            ['أجنحة بافلو نيون', 'Neon Buffalo Wings', '8 أجنحة دجاج مقلية مغطاة بصوص البافلو الحار', '8 crispy wings glazed in fiery buffalo sauce', 165],
+            ['دجاج كوري مقرمش', 'Korean Crispy Chicken', 'دجاج مقرمش بصوص السمسم والعسل الحار', 'Crispy chicken tossed in sweet spicy sesame glaze', 215]
+          ],
+          'main-meals': [
+            ['ريب آي ستيك نيكسورا', 'Nexora Ribeye Steak', '300 جم ستيك مشوي مع خضار سوتيه وصوص الفلفل', '300g grilled ribeye steak with sautéed veggies & peppercorn sauce', 440],
+            ['سلمون مشوي بالليمون', 'Lemon Herb Grilled Salmon', 'فيليه سلمون طازج مع أرز بسمتي وصوص الزبدة والليمون', 'Fresh salmon fillet with basmati rice & lemon butter sauce', 420],
+            ['بيف ستروجانوف', 'Beef Stroganoff', 'شرائح لحم طرية بصوص المشروم الكريمي مع أرز أبيض', 'Tender beef strips in creamy mushroom sauce with rice', 310],
+            ['دجاج مشوي بالأعشاب', 'Herb Roasted Chicken', 'نصف دجاجة مشوية مع بطاطس مهروسة وصوص الجريفي', 'Half herb-roasted chicken with mashed potatoes & gravy', 250]
+          ],
+          'grills': [
+            ['ميكس جريل نيكسورا', 'Nexora Mixed Grill', 'كباب، كفتة، شيش طاووق مشوي على الفحم مع أرز بسمتي', 'Charcoal-grilled kebab, kofta & shish tawook with basmati rice', 360],
+            ['كفتة مشوية على الفحم', 'Charcoal Grilled Kofta', 'سيخ كفتة متبل مشوي على الفحم مع طحينة وسلطة', 'Seasoned charcoal kofta skewers with tahini & salad', 260],
+            ['شيش طاووق سبيشال', 'Special Shish Tawook', 'مكعبات دجاج متبلة بالزبادي والزعفران مشوية', 'Saffron & yogurt marinated grilled chicken skewers', 225],
+            ['ريش ضاني مشوية', 'Grilled Lamb Chops', 'ريش ضاني طرية مشوية على اللهب مع خضار مشوي', 'Flame-grilled tender lamb chops with charred vegetables', 410]
+          ],
+          'appetizers': [
+            ['دايناميت شريمب', 'Dynamite Shrimp', 'جمبري مقرمش مغطى بصوص الدايناميت الكريمي الحار', 'Crispy shrimp tossed in creamy spicy dynamite sauce', 210],
+            ['أصابع موزاريلا ذهبية', 'Golden Mozzarella Sticks', '6 أصابع موزاريلا مقرمشة مع صوص مارينارا', '6 crispy mozzarella sticks served with marinara dip', 120],
+            ['ناتشوز سوبريم', 'Supreme Loaded Nachos', 'رقائق تورتيلا مع جبن ذائب، هالبينو، وجواكامولي', 'Tortilla chips topped with melted cheese, jalapeños & guacamole', 145],
+            ['سبرينج رولز دجاج', 'Chicken Spring Rolls', 'رقائق مقرمشة محشوة بالدجاج والخضروات الآسيوية', 'Crispy rolls stuffed with seasoned chicken & veggies', 115]
+          ],
+          'fries': [
+            ['بطاطس ترافل وبارميزان', 'Truffle Parmesan Fries', 'بطاطس مقرمشة بزيت الكمأة وجبن البارميزان المبشور', 'Crispy fries drizzled with truffle oil & grated parmesan', 115],
+            ['بطاطس تشيلي تشيز', 'Chili Cheese Fries', 'بطاطس مغطاة بلحم مفروم متبل وجبن شيدر ساخن', 'Fries topped with spiced beef chili & warm cheddar', 130],
+            ['بطاطس كيرلي نيون', 'Neon Curly Fries', 'بطاطس حلزونية متبلة مع صوص ثوم ومدخن', 'Seasoned curly fries with smoky garlic aioli', 90],
+            ['بطاطس كلاسيك مقرمشة', 'Classic Crispy Fries', 'بطاطس ذهبية مقرمشة بملح البحر', 'Golden crispy sea-salted French fries', 65]
+          ],
+          'salads': [
+            ['سلطة سيزر دجاج', 'Chicken Caesar Salad', 'خس روماني طازج، دجاج مشوي، بارميزان، وصوص سيزر', 'Crisp romaine, grilled chicken, parmesan & Caesar dressing', 165],
+            ['سلطة كينوا بالأفوكادو', 'Quinoa Avocado Salad', 'كينوا عضوية، أفوكادو، طماطم كرزية، ودرسنج ليمون', 'Organic quinoa, avocado, cherry tomatoes & lemon vinaigrette', 175],
+            ['سلطة يونانية فاخرة', 'Premium Greek Salad', 'خيار، طماطم، زيتون كالاماتا، وجبن فيتا', 'Cucumber, tomatoes, Kalamata olives & feta cheese', 135],
+            ['سلطة روكا وبنجر', 'Rocca & Beetroot Salad', 'جرجير طازج، بنجر مشوي، عين جمل، ودبس رمان', 'Fresh arugula, roasted beets, walnuts & pomegranate glaze', 140]
+          ],
+          'desserts': [
+            ['مولتن كيك نيكسورا', 'Nexora Molten Cake', 'كيك شوكولاتة دافئ بقلب سائل مع بولة فانيليا', 'Warm dark chocolate lava cake with vanilla scoop', 140],
+            ['سان سيباستيان تشيزكيك', 'San Sebastian Cheesecake', 'تشيزكيك محمص على الطريقة الإسبانية مع صوص شوكولاتة', 'Basque burnt cheesecake drizzled with warm chocolate', 165],
+            ['تيراميسو كوانتوم', 'Quantum Tiramisu', 'طبقات بسكويت بالإسبريسو وكريمة الماسكربوني', 'Espresso-soaked ladyfingers with mascarpone cream', 150],
+            ['براوني فادج دافئ', 'Warm Fudge Brownie', 'براوني غني بالشوكولاتة والمكسرات مع صوص كراميل', 'Rich chocolate nut brownie topped with caramel sauce', 125]
+          ],
+          'ice-cream': [
+            ['آيس كريم فانيليا مدغشقر', 'Madagascar Vanilla Gelato', 'بولات جيلاتو كريمي بنكهة الفانيليا الطبيعية', 'Creamy artisan gelato with natural Madagascar vanilla', 85],
+            ['جيلاتو بيستاشيو فاخر', 'Premium Pistachio Gelato', 'آيس كريم فستق حلبي غني مع قطع فستق محمص', 'Rich roasted pistachio gelato with crushed nuts', 110],
+            ['مانجو سوربيه استوائي', 'Tropical Mango Sorbet', 'سوربيه مانجو طبيعي 100% منعش وخفيف', '100% natural refreshing tropical mango sorbet', 90],
+            ['صنداي شوكولاتة كراميل', 'Choco Caramel Sundae', 'طبقات آيس كريم شوكولاتة وفانيليا مع صوص كراميل', 'Layered chocolate & vanilla scoops with caramel drizzle', 120]
+          ],
+          'hot-drinks': [
+            ['إسبريسو دبل كوانتوم', 'Quantum Double Espresso', 'قهوة محمصة فاخرة بطعم غني وكريما كثيفة', 'Rich double shot specialty roasted espresso', 70],
+            ['سبانيش لاتيه ساخن', 'Hot Spanish Latte', 'إسبريسو مع حليب مبخر وحليب مكثف محلى', 'Espresso with steamed milk & sweetened condensed milk', 105],
+            ['هوت شوكليت بلجيكي', 'Belgian Hot Chocolate', 'شوكولاتة بلجيكية ذائبة مع مارشميلو محمص', 'Velvety melted Belgian chocolate topped with marshmallow', 110],
+            ['ماتشا لاتيه ساخن', 'Hot Matcha Latte', 'شاي ماتشا ياباني أصلي مع حليب كريمي', 'Ceremonial Japanese matcha whisked with steamed milk', 115]
+          ],
+          'cold-drinks': [
+            ['آيس سبانيش لاتيه', 'Iced Spanish Latte', 'إسبريسو بارد مع ثلج وحليب كريمي محلى', 'Chilled espresso over ice with creamy sweet milk', 115],
+            ['موهيتو بلو نيون', 'Neon Blue Mojito', 'نعناع طازج، ليمون، صودا، ونكهة التوت الأزرق', 'Fresh mint, lime, sparkling soda & blue curaçao', 95],
+            ['سموذي مانجو باشن', 'Mango Passion Smoothie', 'مانجو طازجة ممزوجة مع باشن فروت مثلجة', 'Fresh blended mango & tangy passion fruit', 105],
+            ['ميلك شيك أوريو نيكسورا', 'Nexora Oreo Milkshake', 'آيس كريم فانيليا مخفوق مع بسكويت أوريو وكريمة', 'Vanilla gelato blended with Oreo cookies & cream', 120]
+          ]
+        };
+
+        const list = [];
+        let slotCounter = 1;
+        DEFAULT_CATEGORIES.forEach(cat => {
+          const items = specs[cat.id] || [];
+          items.forEach(([nameAr, nameEn, descAr, descEn, price]) => {
+            list.push({
+              id: `item_${slotCounter}`,
+              slotNumber: slotCounter,
+              categoryId: cat.id,
+              nameAr,
+              nameEn,
+              descAr,
+              descEn,
+              price,
+              available: true,
+              imageKey: null,
+              imageHash: null
+            });
+            slotCounter++;
+          });
+        });
+        return list;
+      }
+
+      const DEFAULT_SETTINGS = {
+        restaurantName: 'NEXORA FOOD',
+        restaurantSub: 'THE FUTURE OF DINING',
+        whatsappNumber: '01200838295',
+        logoDataUrl: null,
+        aiApiEndpoint: '',
+        theme: {
+          neonBlue: '#00f0ff',
+          electricPurple: '#9d4edd',
+          goldAccent: '#f5c542',
+          bgDeep: '#04050a'
+        }
+      };
+
+      /* =========================================================
+         2. STORAGE LAYER (IndexedDB for Images + localStorage for Data)
+         ========================================================= */
+      const LS_KEYS = {
+        categories: 'nexora_categories_v1',
+        products: 'nexora_products_v1',
+        settings: 'nexora_settings_v1',
+        orders: 'nexora_orders_v1',
+        cart: 'nexora_cart_v1',
+        lang: 'nexora_lang_v1'
+      };
+
+      function safeLSGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeLSSet(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Fallback silently to in-memory state if storage is restricted
+        }
+      }
+
+      const DB_NAME = 'NexoraFoodImagesDB';
+      const STORE_NAME = 'images';
+      let dbPromise = null;
+      const memoryImageCache = {};
+
+      function openImageDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve) => {
+          try {
+            if (!window.indexedDB) return resolve(null);
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME);
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch (e) {
+            resolve(null);
+          }
+        });
+        return dbPromise;
+      }
+
+      async function saveImageToDB(key, dataUrl) {
+        memoryImageCache[key] = dataUrl;
+        const db = await openImageDB();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(dataUrl, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+
+      async function deleteImageFromDB(key) {
+        delete memoryImageCache[key];
+        const db = await openImageDB();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+
+      async function loadAllImagesFromDB() {
+        const db = await openImageDB();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.openCursor();
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                memoryImageCache[cursor.key] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve();
+              }
+            };
+            req.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+
+      /* =========================================================
+         3. APPLICATION STATE & TRANSLATIONS
+         ========================================================= */
+      let state = {
+        lang: safeLSGet(LS_KEYS.lang, 'ar'),
+        categories: safeLSGet(LS_KEYS.categories, DEFAULT_CATEGORIES),
+        products: safeLSGet(LS_KEYS.products, buildInitialProducts()),
+        settings: Object.assign({}, DEFAULT_SETTINGS, safeLSGet(LS_KEYS.settings, {})),
+        orders: safeLSGet(LS_KEYS.orders, []),
+        cart: safeLSGet(LS_KEYS.cart, []),
+        activeCategory: 'all',
+        searchQuery: '',
+        adminLoggedIn: false,
+        adminTab: 'products',
+        pendingUploadProductId: null
+      };
+
+      const I18N = {
+        ar: {
+          navHome: 'الرئيسية',
+          navMenu: 'المنيو (60)',
+          navContact: 'تواصل معنا',
+          adminBtn: 'الإدارة',
+          heroTitle: 'طعم خارج حدود الخيال',
+          heroDesc: 'اكتشف تجربة طعام مختلفة، حيث تلتقي النكهات بالفخامة والتكنولوجيا.',
+          exploreMenu: 'Explore Menu • استكشف المنيو',
+          orderNow: 'Order Now • اطلب الآن',
+          statCats: 'قسم متنوع',
+          statItems: 'خانة صور مخصصة',
+          statAi: 'مساعد ذكي',
+          uploadedSlotsLabel: 'الصور المرفوعة:',
+          allCats: 'الكل',
+          searchPlaceholder: 'ابحث عن بيتزا، برجر، مشويات، أو اكتب ميزانيتك...',
+          uploadEmpty: 'اضغط لرفع صورة',
+          uploadFormats: 'JPG • PNG • WEBP',
+          addToCart: 'أضف للسلة',
+          unavailable: 'غير متاح حالياً',
+          egp: 'ج.م',
+          cartTitle: 'سلة الطلبات',
+          cartEmpty: 'سلتك فارغة حالياً. أضف وجباتك المفضلة من المنيو!',
+          customerDetails: 'بيانات العميل والتوصيل',
+          custNameLabel: 'الاسم الكامل *',
+          custPhoneLabel: 'رقم الهاتف *',
+          custNotesLabel: 'ملاحظات الطلب (العنوان / إضافات)',
+          totalLabel: 'الإجمالي:',
+          sendWaBtn: 'إرسال الطلب عبر WhatsApp',
+          waDirect: 'واتساب المطعم:',
+          footerTag: 'The Future of Dining • الطلب المباشر عبر واتساب',
+          footerCopy: '© 2026 NEXORA FOOD. تصميم مستقبلي متوافق مع التطوير وربط Backend.',
+          adminTitle: 'لوحة تحكم الإدارة • NEXORA ADMIN',
+          logout: 'تسجيل خروج',
+          send: 'إرسال',
+          aiDisclaimer: '⚠️ تنبيه: المساعد يعمل حاليًا بمحرك بحث واقتراح محلي ذكي على بيانات المنيو، ولا يعمل بالذكاء الاصطناعي الحقيقي قبل ربط خدمة AI API خارجية من الإعدادات.'
+        },
+        en: {
+          navHome: 'Home',
+          navMenu: 'Menu (60)',
+          navContact: 'Contact',
+          adminBtn: 'Admin',
+          heroTitle: 'Taste Beyond Imagination',
+          heroDesc: 'Discover a different dining experience, where gourmet flavors meet luxury and futuristic technology.',
+          exploreMenu: 'Explore Menu',
+          orderNow: 'Order Now',
+          statCats: 'Categories',
+          statItems: 'Custom Image Slots',
+          statAi: 'AI Assistant',
+          uploadedSlotsLabel: 'Uploaded Images:',
+          allCats: 'All',
+          searchPlaceholder: 'Search pizza, burgers, grills, or budget...',
+          uploadEmpty: 'Click to Upload Image',
+          uploadFormats: 'JPG • PNG • WEBP',
+          addToCart: 'Add to Cart',
+          unavailable: 'Unavailable',
+          egp: 'EGP',
+          cartTitle: 'Shopping Cart',
+          cartEmpty: 'Your cart is currently empty. Add dishes from the menu!',
+          customerDetails: 'Customer & Delivery Details',
+          custNameLabel: 'Full Name *',
+          custPhoneLabel: 'Phone Number *',
+          custNotesLabel: 'Order Notes (Address / Extras)',
+          totalLabel: 'Total:',
+          sendWaBtn: 'Send Order via WhatsApp',
+          waDirect: 'Restaurant WhatsApp:',
+          footerTag: 'The Future of Dining • Instant WhatsApp Ordering',
+          footerCopy: '© 2026 NEXORA FOOD. Futuristic Interface • Ready for Backend & Database.',
+          adminTitle: 'Admin Dashboard • NEXORA ADMIN',
+          logout: 'Logout',
+          send: 'Send',
+          aiDisclaimer: '⚠️ Notice: This assistant currently runs on smart local menu logic and does not use real external AI until connected to an AI API service in Settings.'
+        }
+      };
+
+      /* =========================================================
+         4. UTILITIES: TOASTS, IMAGE COMPRESSION & HASHING
+         ========================================================= */
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 300);
+        }, 3200);
+      }
+
+      async function computeFileHash(file) {
+        try {
+          const buf = await file.arrayBuffer();
+          if (window.crypto && crypto.subtle) {
+            const hashBuf = await crypto.subtle.digest('SHA-256', buf);
+            return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          }
+        } catch (e) {}
+        return `${file.name}_${file.size}_${file.lastModified}`;
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+          if (!validTypes.includes(file.type)) {
+            return reject(new Error(state.lang === 'ar' ? 'الصيغ المدعومة فقط: JPG, PNG, WEBP' : 'Only JPG, PNG, WEBP supported'));
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxDim = 900;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              let out = canvas.toDataURL('image/webp', 0.82);
+              if (!out.startsWith('data:image/webp')) {
+                out = canvas.toDataURL('image/jpeg', 0.82);
+              }
+              resolve(out);
+            };
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.src = ev.target.result;
+          };
+          reader.onerror = () => reject(new Error('File read error'));
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function handleImageUploadForProduct(productId, file) {
+        try {
+          const hash = await computeFileHash(file);
+          const duplicate = state.products.find(p => p.id !== productId && p.imageHash === hash);
+          if (duplicate) {
+            showToast(
+              state.lang === 'ar'
+                ? `هذه الصورة مستخدمة بالفعل في "${duplicate.nameAr}". يُمنع تكرار الصور.`
+                : `This image is already used on "${duplicate.nameEn}". Duplicates are not allowed.`,
+              'error'
+            );
+            return;
+          }
+          const compressedDataUrl = await compressImageFile(file);
+          const imgKey = `img_${productId}`;
+          await saveImageToDB(imgKey, compressedDataUrl);
+
+          const prod = state.products.find(p => p.id === productId);
+          if (prod) {
+            prod.imageKey = imgKey;
+            prod.imageHash = hash;
+            safeLSSet(LS_KEYS.products, state.products);
+            renderMenu();
+            if (state.adminLoggedIn && document.getElementById('admin-modal').classList.contains('active')) {
+              renderAdminBody();
+            }
+            showToast(state.lang === 'ar' ? 'تم ضغط الصورة ورفعها بنجاح!' : 'Image compressed & uploaded!', 'success');
+          }
+        } catch (err) {
+          showToast(err.message || 'Upload failed', 'error');
+        }
+      }
+
+      async function removeProductImage(productId) {
+        const prod = state.products.find(p => p.id === productId);
+        if (!prod) return;
+        if (prod.imageKey) {
+          await deleteImageFromDB(prod.imageKey);
+        }
+        prod.imageKey = null;
+        prod.imageHash = null;
+        safeLSSet(LS_KEYS.products, state.products);
+        renderMenu();
+        if (state.adminLoggedIn && document.getElementById('admin-modal').classList.contains('active')) {
+          renderAdminBody();
+        }
+        showToast(state.lang === 'ar' ? 'تم حذف الصورة وإعادة الخانة فارغة.' : 'Image removed. Slot is empty again.');
+      }
+
+      /* =========================================================
+         5. THEME & LANGUAGE APPLICATION
+         ========================================================= */
+      function applyThemeAndBrand() {
+        const t = state.settings.theme || DEFAULT_SETTINGS.theme;
+        const root = document.documentElement;
+        root.style.setProperty('--neon-blue', t.neonBlue);
+        root.style.setProperty('--electric-purple', t.electricPurple);
+        root.style.setProperty('--gold-accent', t.goldAccent);
+        root.style.setProperty('--bg-deep', t.bgDeep);
+
+        document.getElementById('nav-brand-name').textContent = state.settings.restaurantName;
+        document.getElementById('nav-brand-sub').textContent = state.settings.restaurantSub;
+        document.getElementById('footer-brand-name').textContent = state.settings.restaurantName;
+        document.getElementById('holo-brand-title').textContent = state.settings.restaurantName.split(' ')[0] || 'NEXORA';
+        document.getElementById('hero-badge-text').textContent = `${state.settings.restaurantName} • ${state.settings.restaurantSub}`;
+
+        const cleanWa = formatWaNumber(state.settings.whatsappNumber);
+        document.getElementById('footer-wa-num').textContent = state.settings.whatsappNumber;
+        document.getElementById('footer-wa-link').href = `https://wa.me/${cleanWa}`;
+
+        const logoBox = document.getElementById('nav-logo-box');
+        if (state.settings.logoDataUrl) {
+          logoBox.innerHTML = `<img src="${state.settings.logoDataUrl}" alt="Logo" />`;
+        } else {
+          logoBox.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--neon-blue)"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon><circle cx="12" cy="12" r="3"></circle></svg>`;
+        }
+      }
+
+      function applyLanguage() {
+        const lang = state.lang;
+        const dict = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('lang-toggle').textContent = lang === 'ar' ? 'EN' : 'AR';
+        document.getElementById('menu-search-input').placeholder = dict.searchPlaceholder;
+        document.getElementById('ai-disclaimer-text').textContent = dict.aiDisclaimer;
+        document.getElementById('ai-input').placeholder = lang === 'ar' ? 'اسأل عن وجبة أو اكتب ميزانيتك...' : 'Ask about a dish or enter budget...';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        renderCategoryPills();
+        renderMenu();
+        renderCart();
+      }
+
+      function formatWaNumber(num) {
+        const digits = String(num || '').replace(/\D/g, '');
+        if (digits.startsWith('01')) return '2' + digits;
+        if (digits.startsWith('20')) return digits;
+        return digits || '201200838295';
+      }
+
+      /* =========================================================
+         6. RENDERING: CATEGORY PILLS & 60-SLOT MENU
+         ========================================================= */
+      function renderCategoryPills() {
+        const wrap = document.getElementById('category-pills');
+        const allLabel = I18N[state.lang].allCats;
+        let html = `<button type="button" class="cat-pill ${state.activeCategory === 'all' ? 'active' : ''}" data-cat="all">${allLabel} (${state.products.length})</button>`;
+        state.categories.forEach(cat => {
+          const count = state.products.filter(p => p.categoryId === cat.id).length;
+          const label = state.lang === 'ar' ? cat.nameAr : cat.nameEn;
+          html += `<button type="button" class="cat-pill ${state.activeCategory === cat.id ? 'active' : ''}" data-cat="${cat.id}">${label} (${count})</button>`;
+        });
+        wrap.innerHTML = html;
+      }
+
+      function renderMenu() {
+        const container = document.getElementById('menu-container');
+        const q = state.searchQuery.trim().toLowerCase();
+        const dict = I18N[state.lang];
+
+        const uploadedCount = state.products.filter(p => p.imageKey && memoryImageCache[p.imageKey]).length;
+        document.getElementById('uploaded-count-text').textContent = `${uploadedCount} / ${state.products.length}`;
+        document.getElementById('stat-cats').textContent = state.categories.length;
+        document.getElementById('stat-items').textContent = state.products.length;
+
+        const visibleCats = state.activeCategory === 'all'
+          ? state.categories
+          : state.categories.filter(c => c.id === state.activeCategory);
+
+        let html = '';
+        visibleCats.forEach((cat, idx) => {
+          const catProducts = state.products.filter(p => {
+            if (p.categoryId !== cat.id) return false;
+            if (!q) return true;
+            return (
+              p.nameAr.toLowerCase().includes(q) ||
+              p.nameEn.toLowerCase().includes(q) ||
+              p.descAr.toLowerCase().includes(q) ||
+              p.descEn.toLowerCase().includes(q) ||
+              String(p.price).includes(q)
+            );
+          });
+
+          if (catProducts.length === 0) return;
+
+          const catTitle = state.lang === 'ar' ? `${cat.nameAr} • ${cat.nameEn}` : `${cat.nameEn} • ${cat.nameAr}`;
+          html += `
+            <section class="category-block revealed" id="cat-${cat.id}">
+              <div class="category-head">
+                <div class="category-title-wrap">
+                  <span class="category-index">${String(idx + 1).padStart(2, '0')}</span>
+                  <h2 class="category-name">${catTitle}</h2>
+                </div>
+                <span class="category-count">${catProducts.length} ${state.lang === 'ar' ? 'منتجات' : 'Items'}</span>
+              </div>
+              <div class="products-grid">
+                ${catProducts.map(p => renderProductCard(p, dict)).join('')}
+              </div>
+            </section>
+          `;
+        });
+
+        if (!html) {
+          html = `<div class="glass" style="padding:40px; text-align:center; border-radius:20px; color:var(--silver);">${state.lang === 'ar' ? 'لا توجد منتجات مطابقة لبحثك.' : 'No matching dishes found.'}</div>`;
+        }
+
+        container.innerHTML = html;
+        attachCard3DEffects();
+        observeCategoryReveals();
+      }
+
+      function renderProductCard(p, dict) {
+        const name = state.lang === 'ar' ? p.nameAr : p.nameEn;
+        const desc = state.lang === 'ar' ? p.descAr : p.descEn;
+        const imgSrc = p.imageKey ? memoryImageCache[p.imageKey] : null;
+
+        return `
+          <article class="product-card ${p.available ? '' : 'unavailable'}" data-id="${p.id}">
+            <div class="image-slot ${imgSrc ? 'has-image' : ''}">
+              <span class="slot-badge">#${String(p.slotNumber).padStart(2, '0')}</span>
+              ${imgSrc ? `
+                <img src="${imgSrc}" alt="${name}" loading="lazy" />
+                <div class="slot-actions-overlay">
+                  <button type="button" class="slot-mini-btn" data-upload-id="${p.id}" title="${state.lang === 'ar' ? 'تغيير الصورة' : 'Replace Image'}">↻</button>
+                  <button type="button" class="slot-mini-btn del" data-del-img-id="${p.id}" title="${state.lang === 'ar' ? 'حذف الصورة' : 'Delete Image'}">✕</button>
+                </div>
+              ` : `
+                <div class="slot-empty-ui" data-upload-id="${p.id}" role="button" tabindex="0">
+                  <div class="slot-empty-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </div>
+                  <span class="slot-empty-label">${dict.uploadEmpty}</span>
+                  <span class="slot-empty-hint">${dict.uploadFormats}</span>
+                </div>
+              `}
+              ${!p.available ? `<span class="sold-out-tag">${dict.unavailable}</span>` : ''}
+            </div>
+
+            <div class="product-info">
+              <h3 class="product-name">${name}</h3>
+              <p class="product-desc">${desc}</p>
+            </div>
+
+            <div class="product-footer">
+              <div class="product-price">${p.price} <span>${dict.egp}</span></div>
+              <button type="button" class="btn btn-primary btn-sm" data-add-cart="${p.id}" ${p.available ? '' : 'disabled'}>
+                ${p.available ? dict.addToCart : dict.unavailable}
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      function attachCard3DEffects() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        document.querySelectorAll('.product-card').forEach(card => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      function observeCategoryReveals() {
+        if (!('IntersectionObserver' in window)) return;
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(ent => {
+            if (ent.isIntersecting) {
+              ent.target.classList.add('revealed');
+              obs.unobserve(ent.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.category-block').forEach(b => obs.observe(b));
+      }
+
+      /* =========================================================
+         7. SHOPPING CART & WHATSAPP CHECKOUT
+         ========================================================= */
+      function addToCart(productId) {
+        const prod = state.products.find(p => p.id === productId);
+        if (!prod || !prod.available) return;
+        const existing = state.cart.find(c => c.id === productId);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ id: productId, qty: 1 });
+        }
+        safeLSSet(LS_KEYS.cart, state.cart);
+        renderCart();
+        const name = state.lang === 'ar' ? prod.nameAr : prod.nameEn;
+        showToast(state.lang === 'ar' ? `تمت إضافة "${name}" للسلة` : `Added "${name}" to cart`, 'success');
+      }
+
+      function updateCartQty(productId, delta) {
+        const idx = state.cart.findIndex(c => c.id === productId);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) {
+          state.cart.splice(idx, 1);
+        }
+        safeLSSet(LS_KEYS.cart, state.cart);
+        renderCart();
+      }
+
+      function renderCart() {
+        const listEl = document.getElementById('cart-items-list');
+        const badgeEl = document.getElementById('cart-count-badge');
+        const totalEl = document.getElementById('cart-total-val');
+        const dict = I18N[state.lang];
+
+        const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+        badgeEl.textContent = totalQty;
+
+        if (state.cart.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:24px 0;">${dict.cartEmpty}</p>`;
+          totalEl.textContent = '0';
+          return;
+        }
+
+        let total = 0;
+        listEl.innerHTML = state.cart.map(c => {
+          const p = state.products.find(x => x.id === c.id);
+          if (!p) return '';
+          const lineTotal = p.price * c.qty;
+          total += lineTotal;
+          const name = state.lang === 'ar' ? p.nameAr : p.nameEn;
+          const imgSrc = p.imageKey ? memoryImageCache[p.imageKey] : null;
+
+          return `
+            <div class="cart-item">
+              <div class="cart-item-thumb">
+                ${imgSrc ? `<img src="${imgSrc}" alt="${name}" />` : `<span style="font-size:0.75rem;">#${p.slotNumber}</span>`}
+              </div>
+              <div class="cart-item-meta">
+                <div class="cart-item-name">${name}</div>
+                <div class="cart-item-price">${p.price} × ${c.qty} = ${lineTotal} ${dict.egp}</div>
+              </div>
+              <div class="qty-control">
+                <button type="button" class="qty-btn" data-qty-dec="${p.id}">-</button>
+                <span style="min-width:20px; text-align:center; font-weight:700;">${c.qty}</span>
+                <button type="button" class="qty-btn" data-qty-inc="${p.id}">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        totalEl.textContent = total;
+      }
+
+      function toggleCart(open) {
+        const drawer = document.getElementById('cart-drawer');
+        const backdrop = document.getElementById('cart-backdrop');
+        drawer.classList.toggle('active', open);
+        backdrop.classList.toggle('active', open);
+      }
+
+      function sendOrderViaWhatsApp() {
+        if (state.cart.length === 0) {
+          showToast(state.lang === 'ar' ? 'السلة فارغة! أضف منتجات أولاً.' : 'Cart is empty!', 'error');
+          return;
+        }
+        const custName = document.getElementById('cust-name').value.trim();
+        const custPhone = document.getElementById('cust-phone').value.trim();
+        const custNotes = document.getElementById('cust-notes').value.trim();
+
+        if (!custName || !custPhone) {
+          showToast(state.lang === 'ar' ? 'يرجى إدخال الاسم ورقم الهاتف.' : 'Please enter your name and phone number.', 'error');
+          return;
+        }
+
+        let total = 0;
+        const lines = state.cart.map((c, i) => {
+          const p = state.products.find(x => x.id === c.id);
+          if (!p) return '';
+          const sub = p.price * c.qty;
+          total += sub;
+          return `${i + 1}. ${p.nameAr} (${p.nameEn}) × ${c.qty} = ${sub} ج.م`;
+        }).filter(Boolean);
+
+        const orderRecord = {
+          id: 'ORD-' + Date.now().toString().slice(-6),
+          createdAt: new Date().toLocaleString(),
+          customerName: custName,
+          customerPhone: custPhone,
+          notes: custNotes,
+          items: lines,
+          total,
+          status: 'Pending'
+        };
+        state.orders.unshift(orderRecord);
+        safeLSSet(LS_KEYS.orders, state.orders);
+
+        const msg = [
+          `🚀 *طلب جديد - ${state.settings.restaurantName}*`,
+          `🆔 رقم الطلب: ${orderRecord.id}`,
+          `👤 الاسم: ${custName}`,
+          `📞 الهاتف: ${custPhone}`,
+          `━━━━━━━━━━━━━━━`,
+          `🍽️ *المنتجات:*`,
+          ...lines,
+          `━━━━━━━━━━━━━━━`,
+          `💰 *الإجمالي: ${total} ج.م*`,
+          custNotes ? `📝 ملاحظات: ${custNotes}` : ''
+        ].filter(Boolean).join('\n');
+
+        const waNum = formatWaNumber(state.settings.whatsappNumber);
+        const url = `https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+
+        state.cart = [];
+        safeLSSet(LS_KEYS.cart, state.cart);
+        renderCart();
+        toggleCart(false);
+        showToast(state.lang === 'ar' ? 'تم تجهيز رسالة الطلب وفتح واتساب!' : 'Order prepared & WhatsApp opened!', 'success');
+      }
+
+      /* =========================================================
+         8. ADMIN DASHBOARD
+         ========================================================= */
+      function openAdminModal() {
+        document.getElementById('admin-modal').classList.add('active');
+        renderAdminBody();
+      }
+      function closeAdminModal() {
+        document.getElementById('admin-modal').classList.remove('active');
+      }
+
+      function renderAdminBody() {
+        const body = document.getElementById('admin-modal-body');
+        const logoutBtn = document.getElementById('admin-logout-btn');
+        logoutBtn.style.display = state.adminLoggedIn ? 'inline-flex' : 'none';
+
+        if (!state.adminLoggedIn) {
+          body.innerHTML = `
+            <div style="max-width:420px; margin:20px auto;">
+              <div class="security-note">
+                ⚠️ <strong>ملاحظة أمنية للإنتاج (Production Security):</strong><br/>
+                هذه البوابة تستخدم تحققاً محلياً في المتصفح للعرض فقط. عند تجهيز نسخة الإنتاج الحقيقية يجب ربطها بـ <strong>Backend + Database</strong> (مثل Node.js/Express + JWT) وعدم الاعتماد على كلمة مرور داخل JavaScript.
+              </div>
+              <form id="admin-login-form">
+                <div class="form-group">
+                  <label class="form-label">${state.lang === 'ar' ? 'كلمة مرور الإدارة (التجريبية: nexora2026)' : 'Admin Password (Demo: nexora2026)'}</label>
+                  <input type="password" id="admin-pass-input" class="form-input" value="nexora2026" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">${state.lang === 'ar' ? 'دخول للوحة التحكم' : 'Login to Dashboard'}</button>
+              </form>
+            </div>
+          `;
+          document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('admin-pass-input').value;
+            if (val === 'nexora2026' || val === 'admin123') {
+              state.adminLoggedIn = true;
+              renderAdminBody();
+              showToast(state.lang === 'ar' ? 'تم تسجيل الدخول بنجاح' : 'Logged in successfully', 'success');
+            } else {
+              showToast(state.lang === 'ar' ? 'كلمة المرور غير صحيحة' : 'Incorrect password', 'error');
+            }
+          });
+          return;
+        }
+
+        const tabs = [
+          { id: 'products', label: state.lang === 'ar' ? 'المنتجات والصور (60)' : 'Products & 60 Images' },
+          { id: 'categories', label: state.lang === 'ar' ? 'الأقسام (15)' : 'Categories' },
+          { id: 'orders', label: state.lang === 'ar' ? `الطلبات (${state.orders.length})` : `Orders (${state.orders.length})` },
+          { id: 'settings', label: state.lang === 'ar' ? 'الإعدادات والألوان' : 'Settings & Theme' }
+        ];
+
+        let html = `
+          <div class="admin-tabs">
+            ${tabs.map(t => `<button type="button" class="admin-tab ${state.adminTab === t.id ? 'active' : ''}" data-admin-tab="${t.id}">${t.label}</button>`).join('')}
+          </div>
+        `;
+
+        if (state.adminTab === 'products') {
+          html += `
+            <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:14px;">
+              <button type="button" class="btn btn-primary btn-sm" id="admin-add-product-btn">+ ${state.lang === 'ar' ? 'إضافة منتج جديد' : 'Add New Product'}</button>
+              <span style="font-size:0.84rem; color:var(--silver);">${state.lang === 'ar' ? 'إجمالي المنتجات:' : 'Total:'} <strong>${state.products.length}</strong></span>
+            </div>
+            <div class="admin-grid">
+              ${state.products.map(p => {
+                const imgSrc = p.imageKey ? memoryImageCache[p.imageKey] : null;
+                return `
+                  <div class="admin-item-card" data-admin-prod="${p.id}">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <span class="category-index">#${p.slotNumber}</span>
+                      <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; cursor:pointer;">
+                        <input type="checkbox" class="admin-avail-chk" data-id="${p.id}" ${p.available ? 'checked' : ''} />
+                        <span>${state.lang === 'ar' ? 'متاح' : 'Available'}</span>
+                      </label>
+                    </div>
+                    <div style="height:110px; border-radius:10px; overflow:hidden; background:rgba(0,0,0,0.4); border:1px dashed var(--border-neon); display:grid; place-items:center;">
+                      ${imgSrc ? `<img src="${imgSrc}" style="width:100%; height:100%; object-fit:cover;" />` : `<span style="font-size:0.78rem; color:var(--text-muted);">${state.lang === 'ar' ? 'خانة صورة فارغة' : 'Empty Image Slot'}</span>`}
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                      <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-upload-id="${p.id}">${imgSrc ? (state.lang === 'ar' ? 'تغيير' : 'Replace') : (state.lang === 'ar' ? 'رفع صورة' : 'Upload')}</button>
+                      ${imgSrc ? `<button type="button" class="btn btn-danger btn-sm" data-del-img-id="${p.id}">✕</button>` : ''}
+                    </div>
+                    <input type="text" class="form-input admin-edit-nameAr" data-id="${p.id}" value="${p.nameAr}" placeholder="الاسم بالعربي" />
+                    <input type="text" class="form-input admin-edit-nameEn" data-id="${p.id}" value="${p.nameEn}" placeholder="English Name" />
+                    <input type="number" class="form-input admin-edit-price" data-id="${p.id}" value="${p.price}" placeholder="السعر" />
+                    <textarea class="form-textarea admin-edit-descAr" data-id="${p.id}" rows="2" placeholder="الوصف">${p.descAr}</textarea>
+                    <div style="display:flex; gap:6px;">
+                      <button type="button" class="btn btn-gold btn-sm" style="flex:1;" data-save-prod="${p.id}">${state.lang === 'ar' ? 'حفظ التعديلات' : 'Save'}</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-del-prod="${p.id}">🗑</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (state.adminTab === 'categories') {
+          html += `
+            <form id="admin-add-cat-form" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+              <input type="text" id="new-cat-ar" class="form-input" style="flex:1; min-width:160px;" placeholder="اسم القسم بالعربي" required />
+              <input type="text" id="new-cat-en" class="form-input" style="flex:1; min-width:160px;" placeholder="Category Name (EN)" required />
+              <button type="submit" class="btn btn-primary btn-sm">+ ${state.lang === 'ar' ? 'إضافة قسم' : 'Add Category'}</button>
+            </form>
+            <div class="admin-grid">
+              ${state.categories.map((c, i) => `
+                <div class="admin-item-card">
+                  <strong>#${i + 1} ${c.nameAr} / ${c.nameEn}</strong>
+                  <span style="font-size:0.8rem; color:var(--text-muted);">${state.products.filter(p => p.categoryId === c.id).length} products</span>
+                  <button type="button" class="btn btn-danger btn-sm" data-del-cat="${c.id}">${state.lang === 'ar' ? 'حذف القسم' : 'Delete Category'}</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (state.adminTab === 'orders') {
+          html += state.orders.length === 0
+            ? `<p style="color:var(--text-muted); text-align:center; padding:30px;">${state.lang === 'ar' ? 'لا توجد طلبات مسجلة بعد.' : 'No orders recorded yet.'}</p>`
+            : `<div class="admin-grid">
+                ${state.orders.map(o => `
+                  <div class="admin-item-card">
+                    <div style="display:flex; justify-content:space-between;">
+                      <strong style="color:var(--neon-blue);">${o.id}</strong>
+                      <span style="font-size:0.75rem; color:var(--text-muted);">${o.createdAt}</span>
+                    </div>
+                    <div>👤 ${o.customerName} • 📞 ${o.customerPhone}</div>
+                    <div style="font-size:0.8rem; color:var(--silver);">${o.items.join('<br/>')}</div>
+                    ${o.notes ? `<div style="font-size:0.78rem; color:var(--gold-accent);">📝 ${o.notes}</div>` : ''}
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <strong>${o.total} ${I18N[state.lang].egp}</strong>
+                      <select class="form-select admin-order-status" data-order-id="${o.id}" style="width:auto; padding:6px 10px;">
+                        ${['Pending', 'Preparing', 'Completed', 'Cancelled'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>`;
+        } else if (state.adminTab === 'settings') {
+          const t = state.settings.theme;
+          html += `
+            <form id="admin-settings-form" style="max-width:620px;">
+              <div class="form-group">
+                <label class="form-label">${state.lang === 'ar' ? 'اسم المطعم' : 'Restaurant Name'}</label>
+                <input type="text" id="set-name" class="form-input" value="${state.settings.restaurantName}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">${state.lang === 'ar' ? 'الشعار الفرعي' : 'Tagline'}</label>
+                <input type="text" id="set-sub" class="form-input" value="${state.settings.restaurantSub}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">${state.lang === 'ar' ? 'رقم واتساب الطلبات' : 'WhatsApp Number'}</label>
+                <input type="text" id="set-wa" class="form-input" value="${state.settings.whatsappNumber}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">${state.lang === 'ar' ? 'رابط AI API الخارجي (اختياري للربط المستقبلي)' : 'External AI API Endpoint (Optional)'}</label>
+                <input type="url" id="set-ai-api" class="form-input" value="${state.settings.aiApiEndpoint || ''}" placeholder="https://api.example.com/food-ai" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">${state.lang === 'ar' ? 'رفع شعار مخصص للمطعم' : 'Upload Custom Logo'}</label>
+                <input type="file" id="set-logo-file" accept="image/jpeg,image/png,image/webp" class="form-input" />
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:12px; margin-bottom:18px;">
+                <div>
+                  <label class="form-label">Neon Blue</label>
+                  <input type="color" id="set-c-blue" value="${t.neonBlue}" style="width:100%; height:40px; border:none; background:none;" />
+                </div>
+                <div>
+                  <label class="form-label">Purple</label>
+                  <input type="color" id="set-c-purple" value="${t.electricPurple}" style="width:100%; height:40px; border:none; background:none;" />
+                </div>
+                <div>
+                  <label class="form-label">Gold</label>
+                  <input type="color" id="set-c-gold" value="${t.goldAccent}" style="width:100%; height:40px; border:none; background:none;" />
+                </div>
+                <div>
+                  <label class="form-label">Deep BG</label>
+                  <input type="color" id="set-c-bg" value="${t.bgDeep}" style="width:100%; height:40px; border:none; background:none;" />
+                </div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="submit" class="btn btn-primary">${state.lang === 'ar' ? 'حفظ الإعدادات' : 'Save Settings'}</button>
+                <button type="button" class="btn btn-danger" id="admin-reset-all">${state.lang === 'ar' ? 'إعادة ضبط المصنع' : 'Reset Defaults'}</button>
+              </div>
+            </form>
+          `;
+        }
+
+        body.innerHTML = html;
+        bindAdminTabEvents();
+      }
+
+      function bindAdminTabEvents() {
+        document.querySelectorAll('[data-admin-tab]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.adminTab = btn.getAttribute('data-admin-tab');
+            renderAdminBody();
+          });
+        });
+
+        const addProdBtn = document.getElementById('admin-add-product-btn');
+        if (addProdBtn) {
+          addProdBtn.addEventListener('click', () => {
+            const nextSlot = state.products.length ? Math.max(...state.products.map(p => p.slotNumber)) + 1 : 1;
+            const firstCat = state.categories[0] ? state.categories[0].id : 'pizza';
+            state.products.unshift({
+              id: 'item_' + Date.now(),
+              slotNumber: nextSlot,
+              categoryId: firstCat,
+              nameAr: 'منتج جديد',
+              nameEn: 'New Dish',
+              descAr: 'وصف المنتج الجديد',
+              descEn: 'Fresh new dish description',
+              price: 150,
+              available: true,
+              imageKey: null,
+              imageHash: null
+            });
+            safeLSSet(LS_KEYS.products, state.products);
+            renderMenu();
+            renderAdminBody();
+          });
+        }
+
+        document.querySelectorAll('[data-save-prod]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-save-prod');
+            const card = btn.closest('.admin-item-card');
+            const p = state.products.find(x => x.id === id);
+            if (!p || !card) return;
+            p.nameAr = card.querySelector('.admin-edit-nameAr').value.trim() || p.nameAr;
+            p.nameEn = card.querySelector('.admin-edit-nameEn').value.trim() || p.nameEn;
+            p.price = Math.max(0, Number(card.querySelector('.admin-edit-price').value) || 0);
+            p.descAr = card.querySelector('.admin-edit-descAr').value.trim() || p.descAr;
+            p.available = card.querySelector('.admin-avail-chk').checked;
+            safeLSSet(LS_KEYS.products, state.products);
+            renderMenu();
+            showToast(state.lang === 'ar' ? 'تم حفظ تعديلات المنتج' : 'Product updated', 'success');
+          });
+        });
+
+        document.querySelectorAll('[data-del-prod]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-del-prod');
+            const idx = state.products.findIndex(x => x.id === id);
+            if (idx > -1) {
+              if (state.products[idx].imageKey) await deleteImageFromDB(state.products[idx].imageKey);
+              state.products.splice(idx, 1);
+              safeLSSet(LS_KEYS.products, state.products);
+              renderMenu();
+              renderAdminBody();
+            }
+          });
+        });
+
+        const catForm = document.getElementById('admin-add-cat-form');
+        if (catForm) {
+          catForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameAr = document.getElementById('new-cat-ar').value.trim();
+            const nameEn = document.getElementById('new-cat-en').value.trim();
+            if (!nameAr || !nameEn) return;
+            const id = 'cat_' + Date.now();
+            state.categories.push({ id, nameAr, nameEn });
+            safeLSSet(LS_KEYS.categories, state.categories);
+            renderCategoryPills();
+            renderMenu();
+            renderAdminBody();
+          });
+        }
+
+        document.querySelectorAll('[data-del-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cid = btn.getAttribute('data-del-cat');
+            state.categories = state.categories.filter(c => c.id !== cid);
+            safeLSSet(LS_KEYS.categories, state.categories);
+            renderCategoryPills();
+            renderMenu();
+            renderAdminBody();
+          });
+        });
+
+        document.querySelectorAll('.admin-order-status').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const oid = sel.getAttribute('data-order-id');
+            const ord = state.orders.find(o => o.id === oid);
+            if (ord) {
+              ord.status = sel.value;
+              safeLSSet(LS_KEYS.orders, state.orders);
+              showToast('Order status updated', 'success');
+            }
+          });
+        });
+
+        const settingsForm = document.getElementById('admin-settings-form');
+        if (settingsForm) {
+          settingsForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            state.settings.restaurantName = document.getElementById('set-name').value.trim() || 'NEXORA FOOD';
+            state.settings.restaurantSub = document.getElementById('set-sub').value.trim() || 'THE FUTURE OF DINING';
+            state.settings.whatsappNumber = document.getElementById('set-wa').value.trim() || '01200838295';
+            state.settings.aiApiEndpoint = document.getElementById('set-ai-api').value.trim();
+            state.settings.theme = {
+              neonBlue: document.getElementById('set-c-blue').value,
+              electricPurple: document.getElementById('set-c-purple').value,
+              goldAccent: document.getElementById('set-c-gold').value,
+              bgDeep: document.getElementById('set-c-bg').value
+            };
+            const logoInput = document.getElementById('set-logo-file');
+            if (logoInput.files && logoInput.files[0]) {
+              state.settings.logoDataUrl = await compressImageFile(logoInput.files[0]);
+            }
+            safeLSSet(LS_KEYS.settings, state.settings);
+            applyThemeAndBrand();
+            showToast(state.lang === 'ar' ? 'تم حفظ الإعدادات بنجاح!' : 'Settings saved!', 'success');
+          });
+
+          document.getElementById('admin-reset-all').addEventListener('click', () => {
+            state.categories = DEFAULT_CATEGORIES.slice();
+            state.products = buildInitialProducts();
+            state.settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+            safeLSSet(LS_KEYS.categories, state.categories);
+            safeLSSet(LS_KEYS.products, state.products);
+            safeLSSet(LS_KEYS.settings, state.settings);
+            applyThemeAndBrand();
+            renderCategoryPills();
+            renderMenu();
+            renderAdminBody();
+            showToast(state.lang === 'ar' ? 'تمت استعادة الإعدادات الافتراضية' : 'Defaults restored');
+          });
+        }
+      }
+
+      /* =========================================================
+         9. FOOD AI ASSISTANT (Local Smart Engine + API Hook)
+         ========================================================= */
+      function appendAiMessage(html, sender = 'bot') {
+        const box = document.getElementById('ai-messages');
+        const div = document.createElement('div');
+        div.className = `ai-msg ${sender}`;
+        div.innerHTML = html;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function processAiQuery(rawQuery) {
+        const q = rawQuery.trim().toLowerCase();
+        if (!q) return;
+        appendAiMessage(rawQuery, 'user');
+
+        const available = state.products.filter(p => p.available);
+        const isAr = state.lang === 'ar';
+
+        const budgetMatch = q.match(/(\d{2,4})/);
+        if (q.includes('ميزانية') || q.includes('budget') || q.includes('سعر') || q.includes('تحت') || q.includes('under') || (budgetMatch && q.length < 22)) {
+          const budget = budgetMatch ? Number(budgetMatch[1]) : 200;
+          const matches = available.filter(p => p.price <= budget).sort((a, b) => b.price - a.price).slice(0, 4);
+          if (matches.length === 0) {
+            appendAiMessage(isAr ? `لا توجد وجبات بسعر أقل من ${budget} ج.م حالياً.` : `No dishes found under ${budget} EGP.`);
+            return;
+          }
+          const listHtml = matches.map(p => `• <strong>${isAr ? p.nameAr : p.nameEn}</strong> (${p.price} ${I18N[state.lang].egp}) <button type="button" class="ai-chip" data-add-cart="${p.id}">+ ${I18N[state.lang].addToCart}</button>`).join('<br/>');
+          appendAiMessage(`${isAr ? `أفضل ترشيحات في حدود ${budget} ج.م:` : `Top picks within ${budget} EGP:`}<br/>${listHtml}`);
+          return;
+        }
+
+        if (q.includes('قارن') || q.includes('compare')) {
+          const words = q.split(/\s+/);
+          const found = available.filter(p => words.some(w => w.length > 2 && (p.nameAr.toLowerCase().includes(w) || p.nameEn.toLowerCase().includes(w)))).slice(0, 2);
+          const pair = found.length >= 2 ? found : [available[0], available[4]].filter(Boolean);
+          if (pair.length >= 2) {
+            const [a, b] = pair;
+            appendAiMessage(
+              `<strong>${isAr ? 'مقارنة سريعة:' : 'Quick Comparison:'}</strong><br/>` +
+              `1️⃣ <strong>${isAr ? a.nameAr : a.nameEn}</strong> — ${a.price} ${I18N[state.lang].egp}<br/>${isAr ? a.descAr : a.descEn}<br/><br/>` +
+              `2️⃣ <strong>${isAr ? b.nameAr : b.nameEn}</strong> — ${b.price} ${I18N[state.lang].egp}<br/>${isAr ? b.descAr : b.descEn}`
+            );
+            return;
+          }
+        }
+
+        if (q.includes('أرخص') || q.includes('cheapest')) {
+          const sorted = [...available].sort((a, b) => a.price - b.price).slice(0, 3);
+          const listHtml = sorted.map(p => `• <strong>${isAr ? p.nameAr : p.nameEn}</strong> (${p.price} ${I18N[state.lang].egp})`).join('<br/>');
+          appendAiMessage(`${isAr ? 'أقل الأسعار في المنيو:' : 'Most affordable items:'}<br/>${listHtml}`);
+          return;
+        }
+
+        const hits = available.filter(p =>
+          p.nameAr.toLowerCase().includes(q) ||
+          p.nameEn.toLowerCase().includes(q) ||
+          p.descAr.toLowerCase().includes(q) ||
+          p.descEn.toLowerCase().includes(q)
+        ).slice(0, 4);
+
+        if (hits.length > 0) {
+          const listHtml = hits.map(p => `• <strong>${isAr ? p.nameAr : p.nameEn}</strong> — ${p.price} ${I18N[state.lang].egp} <button type="button" class="ai-chip" data-add-cart="${p.id}">+</button>`).join('<br/>');
+          appendAiMessage(`${isAr ? 'نتائج البحث الذكي:' : 'Smart Menu Matches:'}<br/>${listHtml}`);
+          return;
+        }
+
+        const pick = available[Math.floor(Math.random() * available.length)];
+        if (pick) {
+          appendAiMessage(
+            `${isAr ? 'أرشح لك تجربة:' : 'I recommend trying:'}<br/>` +
+            `✨ <strong>${isAr ? pick.nameAr : pick.nameEn}</strong> (${pick.price} ${I18N[state.lang].egp})<br/>` +
+            `<small style="color:var(--silver);">${isAr ? pick.descAr : pick.descEn}</small><br/>` +
+            `<button type="button" class="ai-chip" style="margin-top:6px;" data-add-cart="${pick.id}">+ ${I18N[state.lang].addToCart}</button>`
+          );
+        }
+      }
+
+      /* =========================================================
+         10. 3D PARTICLE NEBULA CANVAS & CURSOR GLOW
+         ========================================================= */
+      function initNebulaCanvas() {
+        const canvas = document.getElementById('nebula-canvas');
+        if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ctx = canvas.getContext('2d');
+        let w = (canvas.width = window.innerWidth);
+        let h = (canvas.height = window.innerHeight);
+
+        const particles = Array.from({ length: 55 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.6,
+          c: Math.random() > 0.5 ? 'rgba(0, 240, 255, 0.55)' : 'rgba(157, 78, 221, 0.55)'
+        }));
+
+        window.addEventListener('resize', () => {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        });
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (const pt of particles) {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            if (pt.x < 0) pt.x = w;
+            if (pt.x > w) pt.x = 0;
+            if (pt.y < 0) pt.y = h;
+            if (pt.y > h) pt.y = 0;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fillStyle = pt.c;
+            ctx.fill();
+          }
+          requestAnimationFrame(tick);
+        }
+        tick();
+      }
+
+      /* =========================================================
+         11. GLOBAL EVENT DELEGATION & BOOTSTRAP
+         ========================================================= */
+      function bindEvents() {
+        const glow = document.getElementById('cursor-glow');
+        document.addEventListener('mousemove', (e) => {
+          if (glow) {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+          }
+        });
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+          document.getElementById('nav-links').classList.toggle('open');
+        });
+
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+          state.lang = state.lang === 'ar' ? 'en' : 'ar';
+          safeLSSet(LS_KEYS.lang, state.lang);
+          applyLanguage();
+        });
+
+        document.getElementById('hero-order-now').addEventListener('click', () => {
+          if (state.cart.length > 0) toggleCart(true);
+          else document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('menu-search-input').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderMenu();
+        });
+
+        document.getElementById('category-pills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.cat-pill');
+          if (!btn) return;
+          state.activeCategory = btn.getAttribute('data-cat');
+          renderCategoryPills();
+          renderMenu();
+        });
+
+        const fileInput = document.getElementById('shared-image-input');
+        fileInput.addEventListener('change', async (e) => {
+          if (e.target.files && e.target.files[0] && state.pendingUploadProductId) {
+            await handleImageUploadForProduct(state.pendingUploadProductId, e.target.files[0]);
+            state.pendingUploadProductId = null;
+            fileInput.value = '';
+          }
+        });
+
+        document.addEventListener('click', (e) => {
+          const addBtn = e.target.closest('[data-add-cart]');
+          if (addBtn) {
+            addToCart(addBtn.getAttribute('data-add-cart'));
+            return;
+          }
+
+          const upBtn = e.target.closest('[data-upload-id]');
+          if (upBtn) {
+            state.pendingUploadProductId = upBtn.getAttribute('data-upload-id');
+            fileInput.click();
+            return;
+          }
+
+          const delImgBtn = e.target.closest('[data-del-img-id]');
+          if (delImgBtn) {
+            removeProductImage(delImgBtn.getAttribute('data-del-img-id'));
+            return;
+          }
+
+          const incBtn = e.target.closest('[data-qty-inc]');
+          if (incBtn) {
+            updateCartQty(incBtn.getAttribute('data-qty-inc'), 1);
+            return;
+          }
+
+          const decBtn = e.target.closest('[data-qty-dec]');
+          if (decBtn) {
+            updateCartQty(decBtn.getAttribute('data-qty-dec'), -1);
+            return;
+          }
+        });
+
+        document.getElementById('open-cart-btn').addEventListener('click', () => toggleCart(true));
+        document.getElementById('close-cart-btn').addEventListener('click', () => toggleCart(false));
+        document.getElementById('cart-backdrop').addEventListener('click', () => toggleCart(false));
+        document.getElementById('send-whatsapp-btn').addEventListener('click', sendOrderViaWhatsApp);
+
+        document.getElementById('open-admin-btn').addEventListener('click', openAdminModal);
+        document.getElementById('close-admin-btn').addEventListener('click', closeAdminModal);
+        document.getElementById('admin-logout-btn').addEventListener('click', () => {
+          state.adminLoggedIn = false;
+          renderAdminBody();
+        });
+
+        document.getElementById('ai-fab').addEventListener('click', () => {
+          const panel = document.getElementById('ai-panel');
+          panel.classList.toggle('active');
+          if (panel.classList.contains('active') && document.getElementById('ai-messages').children.length === 0) {
+            appendAiMessage(
+              state.lang === 'ar'
+                ? 'مرحباً بك في <strong>FOOD AI ASSISTANT</strong>! اسألني عن أي وجبة، أو اكتب ميزانيتك (مثلاً: ميزانية 200 جنيه) أو اطلب مقارنة بين وجبتين.'
+                : 'Welcome to <strong>FOOD AI ASSISTANT</strong>! Ask me for recommendations, budget picks, or meal comparisons.'
+            );
+          }
+        });
+        document.getElementById('close-ai-btn').addEventListener('click', () => {
+          document.getElementById('ai-panel').classList.remove('active');
+        });
+        document.getElementById('ai-chips').addEventListener('click', (e) => {
+          const chip = e.target.closest('.ai-chip');
+          if (chip) processAiQuery(chip.getAttribute('data-query'));
+        });
+        document.getElementById('ai-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('ai-input');
+          processAiQuery(inp.value);
+          inp.value = '';
+        });
+      }
+
+      async function init() {
+        await loadAllImagesFromDB();
+        applyThemeAndBrand();
+        applyLanguage();
+        bindEvents();
+        initNebulaCanvas();
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
